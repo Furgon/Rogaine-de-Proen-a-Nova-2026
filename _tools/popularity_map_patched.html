@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }} | {{ l.popularity_map_title }}</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="langnav" style="font-family:monospace;font-size:12pt;margin:0 0 6px"><a href="{{ l.x_home_href }}">{{ l.x_home }}</a> · <a href="{{ l.x_other_href }}">{{ l.x_other_lang }}</a></p>
+<h1>{{ title }}</h1>
+<h2>{{ l.popularity_map_title }}</h2>
+<svg width="{{ map_width }}px" height="{{ map_height }}px">
+    <image href="{{ map_file }}" width="{{ map_width }}" height="{{ map_height }}"/>
+
+    <!-- Перегоны -->
+    {% for x1, y1, x2, y2, width, count in leg_lines %}
+    <line x1="{{ x1 }}" y1="{{ y1 }}" x2="{{ x2 }}" y2="{{ y2 }}"
+          stroke="red" stroke-width="{{ width }}" stroke-opacity="0.6">
+        <title>{{ l.popularity }}: {{ count }}</title>
+    </line>
+    {% endfor %}
+
+    <!-- Контрольные пункты -->
+    {% for x, y, radius, count in cp_circles %}
+    <circle cx="{{ x }}" cy="{{ y }}" r="{{ radius }}"
+            fill="blue" fill-opacity="0.4" stroke="black" stroke-width="1">
+        <title>{{ l.cp_teams_count }}: {{ count }}</title>
+    </circle>
+    <!-- Подпись количества -->
+    <text x="{{ x }}" y="{{ y - radius - 4 }}" 
+          font-size="12" text-anchor="middle" fill="black">{{ count }}</text>
+    {% endfor %}
+</svg>
+</body>
+</html>
+

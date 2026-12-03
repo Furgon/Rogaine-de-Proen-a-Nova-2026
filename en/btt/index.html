@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teams Routes - Rogaine de Proença-a-Nova</title>
+
+<style>
+    body {
+      font-family: sans-serif;
+    }
+
+    p,
+    blockquote,
+    ul,
+    ol,
+    dl,
+    table,
+    pre {
+        margin-top: 0;
+        margin-bottom: 16px;
+    }
+
+    table.blue-table {
+        background-color: #EEEEEE;
+        text-align: left;
+        word-break: keep-all;
+        border-collapse: collapse;
+        border-spacing: 0;
+    }
+    table.blue-table tr {
+        border-bottom: 1px solid #ccc;
+        overflow: hidden;
+    }
+    table.blue-table td,
+    table.blue-table th {
+        padding: 3px 13px;
+        white-space: pre-wrap;
+    }
+    table.blue-table tr:nth-child(even) {
+        background: #D0E4F5;
+    }
+    table.blue-table th {
+      background: #1C6EA4;
+      background: -moz-linear-gradient(top, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
+      background: -webkit-linear-gradient(top, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
+      background: linear-gradient(to bottom, #5592bb 0%, #327cad 66%, #1C6EA4 100%);
+      /*border-bottom: 2px solid #444444;*/
+    }
+    table.blue-table th {
+      font-weight: bold;
+      color: #FFF;
+    }
+    table.blue-table th:first-child {
+      border-left: none;
+    }
+
+    table.empty-table {
+        width: auto;
+    }
+
+    table.empty-table tr {
+        background-color: white;
+        border: 0;
+    }
+
+    table.empty-table td, table.empty-table th {
+        border: 0;
+    }
+
+    hr {
+        box-sizing: content-box;
+        height: 0;
+    }
+
+    hr {
+        height: 0;
+        margin: 15px 0;
+        overflow: hidden;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    hr:before {
+        display: table;
+        content: "";
+    }
+
+    hr:after {
+        display: table;
+        clear: both;
+        content: "";
+    }
+
+    hr {
+        height: 4px;
+        padding: 0;
+        margin: 16px 0;
+        background-color: #e7e7e7;
+        border: 0 none;
+    }
+
+    a:not([href]) {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a {
+        color: #4078c0;
+        text-decoration: none;
+    }
+
+    a:hover,
+    a:active {
+        text-decoration: underline;
+    }
+
+    a {
+        background-color: transparent;
+    }
+
+    a:active,
+    a:hover {
+        outline: 0;
+    }
+
+    .print-only {
+        display: none;
+    }
+
+    .no-print {
+        display: block;
+    }
+
+    .nowrap {
+        white-space: nowrap;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .text-left {
+        text-align: left;
+    }
+
+    @media print {
+        @page {
+            margin: 0.5cm;
+        }
+
+        body {
+            font-size: 85%;
+        }
+
+        table.sportorg-table {
+            display: table;
+            width: 100%;
+        }
+
+        table.sportorg-table th,
+        table.sportorg-table td {
+            padding: 1px 10px;
+        }
+
+        table.sportorg-table,
+        pre {
+            margin-bottom: 1px;
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin: 1px 0;
+        }
+
+        section, .new-page {
+            page-break-before: always;
+        }
+
+        ul {
+            page-break-inside: avoid;
+        }
+
+        p {
+            widows: 4;
+        }
+
+        a[href^="http"]:after {
+            content: " (" attr(href) ")";
+        }
+
+        abbr[title]:after {
+            content: " (" attr(title) ")";
+        }
+
+        .print-only {
+            display: inline;
+        }
+
+        .no-print {
+            display: none;
+        }
+    }
+</style>
+    <style>
+        .github-link {
+          color: #1C6EA4;
+          text-decoration: none;
+        }
+        /*.bold-text {
+          font-size: 1.2em;
+          font-weight: bold;
+        }*/
+        #popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            overflow: hidden;
+            padding: 1%;
+            box-sizing: border-box;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+        }
+        #popup-map-wrapper {
+          position: relative;
+          max-height: 98vh;
+          max-width: 98vw;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          /*justify-content: center;*/
+          box-sizing: border-box;
+        }
+        #map-container {
+            position: relative;
+            width: auto;
+            display: flex;
+            justify-content: center;
+            flex: 1 1 auto;
+            overflow: hidden;
+        }
+        #map-container img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            z-index: 0;
+        }
+        #map-container canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 1;
+        }
+        #popup-toolbar {
+          position: absolute;
+          top: 5px;
+          right: 16px;
+          font-size: 32px;
+          color: black;
+          z-index: 10;
+        }
+        #popup-close, #popup-save {
+          cursor: pointer;
+        }
+        #popup-info {
+          position: relative;
+          line-height: 1.4;
+          background: white;
+          padding: 5px;
+          box-sizing: border-box;
+          box-shadow: 0 2 6px rgba(0,0,0,0.2);
+          max-height: 30vh;
+          z-index: 2;
+          font-size: 14px;
+          flex: 0 0 auto;
+        }
+        #tooltip {
+          position: fixed;
+          background: white;
+          color: black;
+          padding: 8px;
+          font-size: 13px;
+          border: 1px solid #ccc;
+          box-shadow: 0 0 6px rgba(0,0,0,0.2);
+          z-index: 2000;
+          display: none;
+          pointer-events: none;
+          font-family: monospace;
+        }
+        #toggle-container {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          /*opacity: 0.5;*/
+          /*transition: opacity 0.2s ease;*/
+          background: white;
+          padding: 8px;
+          z-index: 1000;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          font-family: sans-serif;
+        }
+        #toggle-container label {
+          cursor: pointer;
+        }
+        /*#toggle-container label:hover {
+          opacity: 1;
+        }*/
+        .th-title { font-size: 1.9em; font-weight: bold; margin: 4px 0 6px; padding-right: 40px; }
+        .th-members { font-size: 1.4em; font-weight: bold; margin: 0 0 8px 14px; }
+        .th-table { border-collapse: collapse; margin-left: 14px; font-size: 1.15em; }
+        .th-table td { padding: 1px 24px 1px 0; border: none; background: none; white-space: nowrap; }
+        .th-bar { display: flex; justify-content: space-between; margin-top: 6px; padding: 0 2%;
+                  border-radius: 5px; font: bold 13px sans-serif; color: black;
+                  background: linear-gradient(to right, rgb(255,0,0), rgb(255,255,0), rgb(0,255,0)); }
+        #popup-info { max-height: none; }
+        /* ---- окно команды как старая страница team.html: карта 1:1, прокрутка, сплиты ---- */
+        #popup { background: #FFF; overflow: auto; align-items: flex-start; justify-content: flex-start; padding: 8px; }
+        #popup-map-wrapper { max-height: none; max-width: none; margin: 0; align-items: flex-start; }
+        #map-container { overflow: visible; flex: none; justify-content: flex-start; }
+        #map-container img { max-width: none; max-height: none; }
+        #popup-info { box-shadow: none; padding: 0 0 4px 0; }
+        #popup-toolbar { position: fixed; top: 6px; right: 18px; background: rgba(255,255,255,0.85); border-radius: 6px; padding: 0 8px; }
+        #splits { margin-top: 10px; font-size: 13px; }
+        #splits table { border: 1px solid #1C6EA4; background-color: #EEEEEE; text-align: left; border-collapse: collapse; }
+        #splits td, #splits th { border: 1px solid #AAAAAA; padding: 2px 5px; white-space: nowrap; }
+        #splits tbody tr:nth-child(even) { background: #D0E4F5; }
+        #splits thead { background: linear-gradient(to bottom, #5592bb 0%, #327cad 66%, #1C6EA4 100%); color: #FFF; }
+        #splits thead th { font-size: 15px; }
+        #splits tfoot { font-weight: bold; background: #D0E4F5; border-top: 2px solid #444; }
+        /* ---- вид списка как в старой версии (templates/results.html + style.css) ---- */
+        #content { font-family: monospace; font-size: 13pt; }
+        #content h1 { font-size: 16pt; font-weight: bold; text-align: left; }
+        #content h2 { font-size: 14pt; font-weight: bold; text-align: left; margin: 0.6em 0 0.4em; }
+        #toggle-label { cursor: pointer; font-size: 1.05em; }
+        table.oldTable { border: none; background-color: #EEEEEE; text-align: left; border-collapse: collapse; }
+        table.oldTable td, table.oldTable th { border: none; border-right: 1px solid #FFFFFF; padding: 2px 5px; }
+        table.oldTable td:last-child, table.oldTable th:last-child { border-right: none; }
+        table.oldTable td { font-size: 13px; white-space: pre-wrap; vertical-align: top; }
+        table.oldTable tr:nth-child(even) { background: #D0E4F5; }
+        table.oldTable tr.colHead { background: #1C6EA4; color: #FFF; }
+        table.oldTable tr.colHead th { font-size: 15px; font-weight: bold; }
+        table.oldTable tr.groupHead, table.oldTable tr.groupHead th { background: #FFF; color: black; }
+        table.oldTable a { color: #00E; }
+    </style>
+</head>
+<body>
+<div id="content">
+    <p class="langnav" style="font-family:monospace;font-size:12pt;margin:0 0 6px"><a href="../index.html">← Home</a> · <a href="../../index.html">Português</a></p>
+    <h1>Rogaine de Proença-a-Nova</h1>
+    <h2>Team Routes</h2>
+    <label id="toggle-label">
+      <input type="checkbox" id="toggle-global" />
+      Overall list (all categories)
+    </label>
+    <br><br>
+    <table class="oldTable" id="results"></table>
+
+    <div id="popup">
+      <div id="popup-map-wrapper">
+        <div id="popup-info">
+          <div id="popup-toolbar">
+            <!--<span id="popup-save" title="Save image">💾</span>-->
+            <span id="popup-close" title="Close" onclick="requestClosePopup()">×</span>
+          </div>
+          <div id="info-text"></div>
+        </div>
+        <div id="map-container">
+          <img id="map-image" src="map.jpg">
+          <canvas id="map-canvas"></canvas>
+        </div>
+        <div id="splits"></div>
+      </div>
+    </div>
+    <div id="tooltip"></div>
+    <!--<div>
+        <table class="empty-table">
+            <tr>
+                <td>Участников в протоколе:</td>
+                <td id="persons-count">0</td>
+            </tr>
+        </table>
+    </div>-->
+</div>
+<div id="footer">
+    Generated by 
+    <a class="github-link" href="https://github.com/sembruk/RogainingRoutes"><span>RogainingRoutes </span><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" style="display: inline-block; fill: currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
+    <script type="text/javascript">
+        var l = new Date();
+        document.write ('<span class="print-only">Printed: ' + l.toLocaleString() + '</span>');
+    </script>
+</div>
+
+  <script id="json-data" type="application/json">
+  {"event_title":"Rogaine de Proença-a-Nova","event_description":"","event_date":"","event_location":"","map_filename":"map.jpg","teams":{"BTT-HE":[{"bib":"203","group":"BTT-HE","place":1,"name":"Tautvydas Zaliauskas","members":"Tautvydas&nbsp;Zaliauskas","time":"3:31:25","sum":179,"penalty":2,"points":177,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":41,"split":168.0,"points":4,"leg_len":0.5195122712698902,"pace":"5:23","leg_ranking":"1(1) / 1(1)","color":"#38FF00"},{"cp":42,"split":113.0,"points":4,"leg_len":0.6268556452645219,"pace":"3:00","leg_ranking":"1(6) / 1(7)","color":"#02FF00"},{"cp":22,"split":100.0,"points":2,"leg_len":0.5671825103086308,"pace":"2:56","leg_ranking":"1(1) / 1(1)","color":"#01FF00"},{"cp":32,"split":88.0,"points":3,"leg_len":0.3663495598468763,"pace":"4:00","leg_ranking":"1(1) / 1(1)","color":"#19FF00"},{"cp":43,"split":154.0,"points":4,"leg_len":0.2523568901377571,"pace":"10:10","leg_ranking":"1(6) / 2(8)","color":"#A3FF00"},{"cp":31,"split":299.0,"points":3,"leg_len":0.49724139007126106,"pace":"10:01","leg_ranking":"1(1) / 1(1)","color":"#9FFF00"},{"cp":21,"split":379.0,"points":2,"leg_len":0.4304648650006177,"pace":"14:40","leg_ranking":"1(1) / 1(1)","color":"#FFF600"},{"cp":53,"split":267.0,"points":5,"leg_len":0.7920334588892063,"pace":"5:37","leg_ranking":"1(2) / 1(2)","color":"#3DFF00"},{"cp":69,"split":283.0,"points":6,"leg_len":1.0045382023596714,"pace":"4:41","leg_ranking":"1(3) / 1(3)","color":"#28FF00"},{"cp":67,"split":472.0,"points":6,"leg_len":1.2229317233598938,"pace":"6:25","leg_ranking":"1(3) / 1(3)","color":"#4FFF00"},{"cp":71,"split":272.0,"points":7,"leg_len":0.926951994441999,"pace":"4:53","leg_ranking":"1(4) / 1(6)","color":"#2CFF00"},{"cp":64,"split":336.0,"points":6,"leg_len":0.8953820413655837,"pace":"6:15","leg_ranking":"1(4) / 3(6)","color":"#4BFF00"},{"cp":51,"split":372.0,"points":5,"leg_len":1.131770736500993,"pace":"5:28","leg_ranking":"1(3) / 3(5)","color":"#3AFF00"},{"cp":57,"split":235.0,"points":5,"leg_len":0.8749611419943174,"pace":"4:28","leg_ranking":"1(1) / 1(1)","color":"#23FF00"},{"cp":85,"split":402.0,"points":8,"leg_len":0.8113796891714754,"pace":"8:15","leg_ranking":"1(2) / 1(2)","color":"#78FF00"},{"cp":65,"split":710.0,"points":6,"leg_len":1.057818982624154,"pace":"11:11","leg_ranking":"1(1) / 1(2)","color":"#B9FF00"},{"cp":63,"split":1080.0,"points":6,"leg_len":1.6779725861884633,"pace":"10:43","leg_ranking":"1(1) / 1(1)","color":"#AFFF00"},{"cp":73,"split":274.0,"points":7,"leg_len":1.2318526697620946,"pace":"3:42","leg_ranking":"1(3) / 1(5)","color":"#12FF00"},{"cp":82,"split":346.0,"points":8,"leg_len":1.4214052905487584,"pace":"4:03","leg_ranking":"1(1) / 1(1)","color":"#1AFF00"},{"cp":93,"split":851.0,"points":9,"leg_len":1.0641170048448618,"pace":"13:19","leg_ranking":"1(1) / 1(2)","color":"#E9FF00"},{"cp":102,"split":445.0,"points":10,"leg_len":0.7971975915668587,"pace":"9:18","leg_ranking":"1(2) / 4(6)","color":"#8FFF00"},{"cp":101,"split":725.0,"points":10,"leg_len":0.8731466085371918,"pace":"13:50","leg_ranking":"2(2) / 4(7)","color":"#F5FF00"},{"cp":111,"split":1041.0,"points":11,"leg_len":0.6759600579915946,"pace":"25:40","leg_ranking":"1(2) / 2(3)","color":"#FF0000"},{"cp":121,"split":519.0,"points":12,"leg_len":1.0607544484940894,"pace":"8:09","leg_ranking":"1(3) / 2(4)","color":"#75FF00"},{"cp":103,"split":574.0,"points":10,"leg_len":1.189363695427097,"pace":"8:02","leg_ranking":"1(2) / 1(3)","color":"#73FF00"},{"cp":84,"split":430.0,"points":8,"leg_len":0.9267631844219968,"pace":"7:43","leg_ranking":"1(2) / 1(3)","color":"#6CFF00"},{"cp":74,"split":644.0,"points":7,"leg_len":1.0156913901377722,"pace":"10:34","leg_ranking":"1(2) / 4(6)","color":"#ABFF00"},{"cp":58,"split":677.0,"points":5,"leg_len":2.115974007401792,"pace":"5:19","leg_ranking":"1(1) / 1(1)","color":"#36FF00"},{"cp":"F","split":429.0,"points":0,"leg_len":2.478928800913814,"pace":"2:53","leg_ranking":"1(1) / 1(1)","color":"#00FF00"}],"distance_km":"28.51","speed":"8.09","pace":"7:24","points_per_hour":"50.23","points_per_km":"6.21"},{"bib":"109","group":"BTT-HE","place":2,"name":"CAB","members":"Nuno&nbsp;Cerqueira\nHugo&nbsp;Mota","time":"3:39:59","sum":187,"penalty":10,"points":177,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":45.0,"points":2,"leg_len":0.20776188293332346,"pace":"3:36","leg_ranking":"1(6) / 1(6)","color":"#0DFF00"},{"cp":31,"split":44.0,"points":3,"leg_len":0.13400373129133383,"pace":"5:28","leg_ranking":"3(7) / 3(9)","color":"#3FFF00"},{"cp":44,"split":146.0,"points":4,"leg_len":0.26545244395183104,"pace":"9:10","leg_ranking":"1(5) / 2(6)","color":"#A4FF00"},{"cp":43,"split":220.0,"points":4,"leg_len":0.4489387486060877,"pace":"8:10","leg_ranking":"1(1) / 1(2)","color":"#89FF00"},{"cp":32,"split":106.0,"points":3,"leg_len":0.2523568901377571,"pace":"7:00","leg_ranking":"1(2) / 1(8)","color":"#69FF00"},{"cp":55,"split":294.0,"points":5,"leg_len":0.9757832751179947,"pace":"5:01","leg_ranking":"1(2) / 1(2)","color":"#33FF00"},{"cp":61,"split":295.0,"points":6,"leg_len":0.9372539677163283,"pace":"5:14","leg_ranking":"1(6) / 1(6)","color":"#39FF00"},{"cp":58,"split":302.0,"points":5,"leg_len":0.8783239721196273,"pace":"5:43","leg_ranking":"4(6) / 4(7)","color":"#46FF00"},{"cp":62,"split":691.0,"points":6,"leg_len":0.9819903258179278,"pace":"11:43","leg_ranking":"1(3) / 2(4)","color":"#EAFF00"},{"cp":72,"split":448.0,"points":7,"leg_len":0.8502046812385827,"pace":"8:46","leg_ranking":"1(3) / 2(6)","color":"#9AFF00"},{"cp":73,"split":333.0,"points":7,"leg_len":1.7715882704511225,"pace":"3:07","leg_ranking":"1(1) / 1(1)","color":"#00FF00"},{"cp":74,"split":265.0,"points":7,"leg_len":0.9073753357899916,"pace":"4:52","leg_ranking":"1(2) / 1(4)","color":"#2FFF00"},{"cp":84,"split":595.0,"points":8,"leg_len":1.0156913901377722,"pace":"9:45","leg_ranking":"3(4) / 3(6)","color":"#B4FF00"},{"cp":83,"split":356.0,"points":8,"leg_len":1.0916776080876625,"pace":"5:26","leg_ranking":"2(3) / 2(3)","color":"#3EFF00"},{"cp":111,"split":1127.0,"points":11,"leg_len":1.9043718124357962,"pace":"9:51","leg_ranking":"1(1) / 1(1)","color":"#B7FF00"},{"cp":121,"split":544.0,"points":12,"leg_len":1.0607544484940894,"pace":"8:32","leg_ranking":"2(3) / 3(4)","color":"#93FF00"},{"cp":101,"split":683.0,"points":10,"leg_len":1.0039611546270104,"pace":"11:20","leg_ranking":"1(1) / 1(1)","color":"#DFFF00"},{"cp":102,"split":607.0,"points":10,"leg_len":0.8731466085371918,"pace":"11:35","leg_ranking":"2(5) / 2(7)","color":"#E6FF00"},{"cp":93,"split":328.0,"points":9,"leg_len":0.7971975915668587,"pace":"6:51","leg_ranking":"2(4) / 2(6)","color":"#65FF00"},{"cp":82,"split":1396.0,"points":8,"leg_len":1.0641170048448618,"pace":"21:51","leg_ranking":"1(1) / 2(2)","color":"#FF0000"},{"cp":92,"split":824.0,"points":9,"leg_len":0.880096017489001,"pace":"15:36","leg_ranking":"1(1) / 1(1)","color":"#FFAA00"},{"cp":85,"split":649.0,"points":8,"leg_len":1.202990440527272,"pace":"8:59","leg_ranking":"1(1) / 1(1)","color":"#9FFF00"},{"cp":51,"split":838.0,"points":5,"leg_len":1.530020914889728,"pace":"9:07","leg_ranking":"1(4) / 1(4)","color":"#A3FF00"},{"cp":64,"split":212.0,"points":6,"leg_len":1.131770736500993,"pace":"3:07","leg_ranking":"1(2) / 1(5)","color":"#00FF00"},{"cp":71,"split":211.0,"points":7,"leg_len":0.8953820413655837,"pace":"3:55","leg_ranking":"1(2) / 1(6)","color":"#15FF00"},{"cp":67,"split":556.0,"points":6,"leg_len":0.926951994441999,"pace":"9:59","leg_ranking":"1(2) / 4(6)","color":"#BBFF00"},{"cp":52,"split":565.0,"points":5,"leg_len":0.9839334327077213,"pace":"9:34","leg_ranking":"1(3) / 2(4)","color":"#AFFF00"},{"cp":41,"split":341.0,"points":4,"leg_len":0.9154780172128657,"pace":"6:12","leg_ranking":"3(4) / 4(5)","color":"#53FF00"},{"cp":21,"split":122.0,"points":2,"leg_len":0.5989732882190991,"pace":"3:23","leg_ranking":"1(1) / 1(2)","color":"#07FF00"},{"cp":"F","split":56.0,"points":0,"leg_len":0.16542067585401773,"pace":"5:38","leg_ranking":"2(4) / 2(4)","color":"#44FF00"}],"distance_km":"26.65","speed":"7.27","pace":"8:15","points_per_hour":"48.28","points_per_km":"6.64"}],"BTT-MXE":[{"bib":"135","group":"BTT-MXE","place":1,"name":"COC/ADM/Ori","members":"Paulo&nbsp;Franco\nStepanka&nbsp;Betkova\nBruno&nbsp;Nazário","time":"3:30:42","sum":162,"penalty":1,"points":161,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":21,"split":113.0,"points":2,"leg_len":0.16542067585401773,"pace":"11:23","leg_ranking":"1(2) / 1(2)","color":"#8FFF00"},{"cp":41,"split":308.0,"points":4,"leg_len":0.5989732882190991,"pace":"8:34","leg_ranking":"1(1) / 2(2)","color":"#5EFF00"},{"cp":52,"split":170.0,"points":5,"leg_len":0.9154780172128657,"pace":"3:05","leg_ranking":"1(1) / 1(5)","color":"#00FF00"},{"cp":67,"split":311.0,"points":6,"leg_len":0.9839334327077213,"pace":"5:16","leg_ranking":"1(1) / 1(4)","color":"#25FF00"},{"cp":71,"split":293.0,"points":7,"leg_len":0.926951994441999,"pace":"5:16","leg_ranking":"2(4) / 2(6)","color":"#25FF00"},{"cp":64,"split":377.0,"points":6,"leg_len":0.8953820413655837,"pace":"7:01","leg_ranking":"2(4) / 4(6)","color":"#43FF00"},{"cp":65,"split":538.0,"points":6,"leg_len":1.2558630498585426,"pace":"7:08","leg_ranking":"1(1) / 1(1)","color":"#46FF00"},{"cp":85,"split":1115.0,"points":8,"leg_len":1.057818982624154,"pace":"17:34","leg_ranking":"1(1) / 2(2)","color":"#FAFF00"},{"cp":63,"split":768.0,"points":6,"leg_len":0.8372245815789214,"pace":"15:17","leg_ranking":"1(2) / 3(5)","color":"#D3FF00"},{"cp":73,"split":389.0,"points":7,"leg_len":1.2318526697620946,"pace":"5:15","leg_ranking":"2(3) / 4(5)","color":"#25FF00"},{"cp":83,"split":315.0,"points":8,"leg_len":1.4383424487930543,"pace":"3:39","leg_ranking":"1(3) / 1(4)","color":"#09FF00"},{"cp":93,"split":911.0,"points":9,"leg_len":1.1769456232128994,"pace":"12:54","leg_ranking":"1(1) / 1(1)","color":"#A9FF00"},{"cp":102,"split":520.0,"points":10,"leg_len":0.7971975915668587,"pace":"10:52","leg_ranking":"2(2) / 5(6)","color":"#86FF00"},{"cp":101,"split":627.0,"points":10,"leg_len":0.8731466085371918,"pace":"11:58","leg_ranking":"1(2) / 3(7)","color":"#99FF00"},{"cp":111,"split":1319.0,"points":11,"leg_len":0.6759600579915946,"pace":"32:31","leg_ranking":"2(2) / 3(3)","color":"#FF0000"},{"cp":121,"split":664.0,"points":12,"leg_len":1.0607544484940894,"pace":"10:25","leg_ranking":"3(3) / 4(4)","color":"#7FFF00"},{"cp":103,"split":877.0,"points":10,"leg_len":1.189363695427097,"pace":"12:17","leg_ranking":"2(2) / 2(3)","color":"#9FFF00"},{"cp":84,"split":463.0,"points":8,"leg_len":0.9267631844219968,"pace":"8:19","leg_ranking":"2(2) / 2(3)","color":"#5AFF00"},{"cp":74,"split":800.0,"points":7,"leg_len":1.0156913901377722,"pace":"13:07","leg_ranking":"2(2) / 6(6)","color":"#ADFF00"},{"cp":72,"split":801.0,"points":7,"leg_len":1.1346933506458916,"pace":"11:45","leg_ranking":"2(2) / 5(5)","color":"#96FF00"},{"cp":58,"split":320.0,"points":5,"leg_len":1.294823926254068,"pace":"4:07","leg_ranking":"1(1) / 1(4)","color":"#11FF00"},{"cp":32,"split":417.0,"points":3,"leg_len":1.9189437198625705,"pace":"3:37","leg_ranking":"1(1) / 1(1)","color":"#09FF00"},{"cp":31,"split":108.0,"points":3,"leg_len":0.2909037641557771,"pace":"6:11","leg_ranking":"1(2) / 3(4)","color":"#35FF00"},{"cp":22,"split":63.0,"points":2,"leg_len":0.13400373129133383,"pace":"7:50","leg_ranking":"1(2) / 5(9)","color":"#52FF00"},{"cp":"F","split":55.0,"points":0,"leg_len":0.20776188293332346,"pace":"4:24","leg_ranking":"1(2) / 1(2)","color":"#16FF00"}],"distance_km":"23.00","speed":"6.55","pace":"9:09","points_per_hour":"45.85","points_per_km":"7.00"}],"BTT-H40":[{"bib":"117","group":"BTT-H40","place":1,"name":"ADM/NADA/Abrunheira","members":"Arnaldo&nbsp;Mendes\nLuis&nbsp;Barreiro\nMário&nbsp;Marinheiro","time":"3:28:57","sum":169,"penalty":0,"points":169,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":103.0,"points":2,"leg_len":0.20776188293332346,"pace":"8:15","leg_ranking":"5(6) / 5(6)","color":"#9FFF00"},{"cp":31,"split":43.0,"points":3,"leg_len":0.13400373129133383,"pace":"5:20","leg_ranking":"2(7) / 2(9)","color":"#38FF00"},{"cp":44,"split":237.0,"points":4,"leg_len":0.26545244395183104,"pace":"14:52","leg_ranking":"5(5) / 6(6)","color":"#FF7300"},{"cp":32,"split":150.0,"points":3,"leg_len":0.3795918861092792,"pace":"6:35","leg_ranking":"2(4) / 2(4)","color":"#64FF00"},{"cp":43,"split":195.0,"points":4,"leg_len":0.2523568901377571,"pace":"12:52","leg_ranking":"2(6) / 3(8)","color":"#FFBA00"},{"cp":55,"split":370.0,"points":5,"leg_len":0.7293894707219182,"pace":"8:27","leg_ranking":"1(5) / 1(5)","color":"#A6FF00"},{"cp":61,"split":305.0,"points":6,"leg_len":0.9372539677163283,"pace":"5:25","leg_ranking":"2(6) / 2(6)","color":"#3BFF00"},{"cp":58,"split":236.0,"points":5,"leg_len":0.8783239721196273,"pace":"4:28","leg_ranking":"1(6) / 1(7)","color":"#19FF00"},{"cp":72,"split":764.0,"points":7,"leg_len":1.294823926254068,"pace":"9:50","leg_ranking":"1(3) / 2(4)","color":"#D7FF00"},{"cp":62,"split":390.0,"points":6,"leg_len":0.8502046812385827,"pace":"7:38","leg_ranking":"1(3) / 1(6)","color":"#8AFF00"},{"cp":74,"split":577.0,"points":7,"leg_len":1.1847906988156178,"pace":"8:07","leg_ranking":"2(2) / 2(2)","color":"#9AFF00"},{"cp":84,"split":460.0,"points":8,"leg_len":1.0156913901377722,"pace":"7:32","leg_ranking":"1(4) / 1(6)","color":"#86FF00"},{"cp":103,"split":719.0,"points":10,"leg_len":0.9267631844219968,"pace":"12:55","leg_ranking":"1(1) / 3(3)","color":"#FFB800"},{"cp":121,"split":1050.0,"points":12,"leg_len":1.189363695427097,"pace":"14:42","leg_ranking":"1(1) / 3(3)","color":"#FF7900"},{"cp":111,"split":385.0,"points":11,"leg_len":1.0607544484940894,"pace":"6:02","leg_ranking":"1(1) / 1(4)","color":"#51FF00"},{"cp":101,"split":454.0,"points":10,"leg_len":0.6759600579915946,"pace":"11:11","leg_ranking":"1(1) / 1(3)","color":"#FFF600"},{"cp":102,"split":582.0,"points":10,"leg_len":0.8731466085371918,"pace":"11:06","leg_ranking":"1(5) / 1(7)","color":"#FFF900"},{"cp":83,"split":1037.0,"points":8,"leg_len":1.8447734278225063,"pace":"9:22","leg_ranking":"1(1) / 1(1)","color":"#C7FF00"},{"cp":73,"split":616.0,"points":7,"leg_len":1.4383424487930543,"pace":"7:08","leg_ranking":"1(1) / 4(4)","color":"#78FF00"},{"cp":63,"split":343.0,"points":6,"leg_len":1.2318526697620946,"pace":"4:38","leg_ranking":"2(2) / 3(5)","color":"#1FFF00"},{"cp":92,"split":382.0,"points":9,"leg_len":1.1420634833493277,"pace":"5:34","leg_ranking":"1(2) / 1(2)","color":"#40FF00"},{"cp":65,"split":1219.0,"points":6,"leg_len":1.119882583130928,"pace":"18:08","leg_ranking":"1(1) / 1(1)","color":"#FF0000"},{"cp":51,"split":486.0,"points":5,"leg_len":1.3993216213580064,"pace":"5:47","leg_ranking":"1(1) / 1(2)","color":"#48FF00"},{"cp":52,"split":702.0,"points":5,"leg_len":1.2122099653112905,"pace":"9:39","leg_ranking":"1(1) / 1(1)","color":"#D1FF00"},{"cp":41,"split":311.0,"points":4,"leg_len":0.9154780172128657,"pace":"5:39","leg_ranking":"1(4) / 2(5)","color":"#43FF00"},{"cp":42,"split":141.0,"points":4,"leg_len":0.6268556452645219,"pace":"3:44","leg_ranking":"2(6) / 2(7)","color":"#00FF00"},{"cp":21,"split":226.0,"points":2,"leg_len":0.9222499661154778,"pace":"4:05","leg_ranking":"2(3) / 2(3)","color":"#0BFF00"},{"cp":"F","split":54.0,"points":0,"leg_len":0.16542067585401773,"pace":"5:26","leg_ranking":"1(4) / 1(4)","color":"#3BFF00"}],"distance_km":"24.87","speed":"7.14","pace":"8:24","points_per_hour":"48.53","points_per_km":"6.79"},{"bib":"118","group":"BTT-H40","place":2,"name":"CPOC","members":"Luis&nbsp;Jacinto\nMichaël&nbsp;Memeteau","time":"3:25:46","sum":144,"penalty":0,"points":144,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":50.0,"points":2,"leg_len":0.20776188293332346,"pace":"4:00","leg_ranking":"2(6) / 2(6)","color":"#07FF00"},{"cp":31,"split":41.0,"points":3,"leg_len":0.13400373129133383,"pace":"5:05","leg_ranking":"1(7) / 1(9)","color":"#2BFF00"},{"cp":44,"split":173.0,"points":4,"leg_len":0.26545244395183104,"pace":"10:51","leg_ranking":"2(5) / 3(6)","color":"#EAFF00"},{"cp":32,"split":134.0,"points":3,"leg_len":0.3795918861092792,"pace":"5:53","leg_ranking":"1(4) / 1(4)","color":"#45FF00"},{"cp":43,"split":238.0,"points":4,"leg_len":0.2523568901377571,"pace":"15:43","leg_ranking":"3(6) / 4(8)","color":"#FF7200"},{"cp":55,"split":434.0,"points":5,"leg_len":0.7293894707219182,"pace":"9:55","leg_ranking":"2(5) / 2(5)","color":"#CBFF00"},{"cp":61,"split":355.0,"points":6,"leg_len":0.9372539677163283,"pace":"6:18","leg_ranking":"4(6) / 4(6)","color":"#53FF00"},{"cp":58,"split":281.0,"points":5,"leg_len":0.8783239721196273,"pace":"5:19","leg_ranking":"2(6) / 2(7)","color":"#33FF00"},{"cp":72,"split":1020.0,"points":7,"leg_len":1.294823926254068,"pace":"13:07","leg_ranking":"2(3) / 3(4)","color":"#FFC800"},{"cp":74,"split":489.0,"points":7,"leg_len":1.1346933506458916,"pace":"7:10","leg_ranking":"1(3) / 1(5)","color":"#70FF00"},{"cp":84,"split":575.0,"points":8,"leg_len":1.0156913901377722,"pace":"9:26","leg_ranking":"2(4) / 2(6)","color":"#BBFF00"},{"cp":83,"split":354.0,"points":8,"leg_len":1.0916776080876625,"pace":"5:24","leg_ranking":"1(3) / 1(3)","color":"#35FF00"},{"cp":101,"split":618.0,"points":10,"leg_len":1.3382294272657436,"pace":"7:41","leg_ranking":"1(3) / 1(3)","color":"#81FF00"},{"cp":102,"split":1005.0,"points":10,"leg_len":0.8731466085371918,"pace":"19:11","leg_ranking":"3(5) / 5(7)","color":"#FF0000"},{"cp":93,"split":269.0,"points":9,"leg_len":0.7971975915668587,"pace":"5:37","leg_ranking":"1(4) / 1(6)","color":"#3DFF00"},{"cp":73,"split":1131.0,"points":7,"leg_len":1.6295827686865125,"pace":"11:34","leg_ranking":"1(1) / 1(1)","color":"#FFFC00"},{"cp":62,"split":610.0,"points":6,"leg_len":1.3203775975076222,"pace":"7:41","leg_ranking":"1(1) / 1(1)","color":"#81FF00"},{"cp":63,"split":633.0,"points":6,"leg_len":0.9897979591815695,"pace":"10:39","leg_ranking":"1(1) / 1(1)","color":"#E3FF00"},{"cp":85,"split":492.0,"points":8,"leg_len":0.8372245815789214,"pace":"9:47","leg_ranking":"1(3) / 1(5)","color":"#C7FF00"},{"cp":51,"split":967.0,"points":5,"leg_len":1.530020914889728,"pace":"10:32","leg_ranking":"3(4) / 3(4)","color":"#DFFF00"},{"cp":67,"split":911.0,"points":6,"leg_len":1.2979622490658194,"pace":"11:41","leg_ranking":"1(1) / 1(1)","color":"#FFF700"},{"cp":52,"split":737.0,"points":5,"leg_len":0.9839334327077213,"pace":"12:29","leg_ranking":"2(3) / 3(4)","color":"#FFDD00"},{"cp":41,"split":383.0,"points":4,"leg_len":0.9154780172128657,"pace":"6:58","leg_ranking":"4(4) / 5(5)","color":"#69FF00"},{"cp":42,"split":170.0,"points":4,"leg_len":0.6268556452645219,"pace":"4:31","leg_ranking":"5(6) / 5(7)","color":"#18FF00"},{"cp":21,"split":209.0,"points":2,"leg_len":0.9222499661154778,"pace":"3:46","leg_ranking":"1(3) / 1(3)","color":"#00FF00"},{"cp":"F","split":67.0,"points":0,"leg_len":0.16542067585401773,"pace":"6:45","leg_ranking":"3(4) / 3(4)","color":"#62FF00"}],"distance_km":"22.55","speed":"6.57","pace":"9:07","points_per_hour":"41.99","points_per_km":"6.39"}],"BTT-MX40":[{"bib":"107","group":"BTT-MX40","place":1,"name":"ADM Ori-Mondego","members":"Pedro&nbsp;Rama\nCarla&nbsp;Amorim","time":"3:31:52","sum":118,"penalty":2,"points":116,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":53,"split":335.0,"points":5,"leg_len":0.9489452038974643,"pace":"5:53","leg_ranking":"1(1) / 1(1)","color":"#31FF00"},{"cp":69,"split":546.0,"points":6,"leg_len":1.0045382023596714,"pace":"9:03","leg_ranking":"2(3) / 2(3)","color":"#7AFF00"},{"cp":67,"split":554.0,"points":6,"leg_len":1.2229317233598938,"pace":"7:33","leg_ranking":"2(3) / 2(3)","color":"#57FF00"},{"cp":71,"split":340.0,"points":7,"leg_len":0.926951994441999,"pace":"6:06","leg_ranking":"3(4) / 3(6)","color":"#36FF00"},{"cp":64,"split":626.0,"points":6,"leg_len":0.8953820413655837,"pace":"11:39","leg_ranking":"3(4) / 5(6)","color":"#B7FF00"},{"cp":51,"split":667.0,"points":5,"leg_len":1.131770736500993,"pace":"9:49","leg_ranking":"2(3) / 4(5)","color":"#8CFF00"},{"cp":65,"split":564.0,"points":6,"leg_len":1.3993216213580064,"pace":"6:43","leg_ranking":"1(1) / 2(2)","color":"#44FF00"},{"cp":57,"split":1479.0,"points":5,"leg_len":1.3132653958739642,"pace":"18:46","leg_ranking":"1(1) / 1(1)","color":"#FFA100"},{"cp":85,"split":658.0,"points":8,"leg_len":0.8113796891714754,"pace":"13:30","leg_ranking":"2(2) / 2(2)","color":"#E2FF00"},{"cp":63,"split":1291.0,"points":6,"leg_len":0.8372245815789214,"pace":"25:41","leg_ranking":"2(2) / 5(5)","color":"#FF0000"},{"cp":73,"split":510.0,"points":7,"leg_len":1.2318526697620946,"pace":"6:54","leg_ranking":"3(3) / 5(5)","color":"#48FF00"},{"cp":74,"split":497.0,"points":7,"leg_len":0.9073753357899916,"pace":"9:07","leg_ranking":"2(2) / 4(4)","color":"#7CFF00"},{"cp":72,"split":693.0,"points":7,"leg_len":1.1346933506458916,"pace":"10:10","leg_ranking":"1(2) / 4(5)","color":"#95FF00"},{"cp":62,"split":983.0,"points":6,"leg_len":0.8502046812385827,"pace":"19:16","leg_ranking":"3(3) / 6(6)","color":"#FF9500"},{"cp":58,"split":558.0,"points":5,"leg_len":0.9819903258179278,"pace":"9:28","leg_ranking":"1(1) / 1(4)","color":"#84FF00"},{"cp":61,"split":417.0,"points":6,"leg_len":0.8783239721196273,"pace":"7:54","leg_ranking":"1(1) / 7(7)","color":"#60FF00"},{"cp":43,"split":857.0,"points":4,"leg_len":1.5774840728197543,"pace":"9:03","leg_ranking":"1(1) / 1(1)","color":"#7AFF00"},{"cp":32,"split":266.0,"points":3,"leg_len":0.2523568901377571,"pace":"17:34","leg_ranking":"2(2) / 6(8)","color":"#FFBD00"},{"cp":42,"split":336.0,"points":4,"leg_len":0.43427640967476006,"pace":"12:53","leg_ranking":"1(1) / 1(2)","color":"#D4FF00"},{"cp":41,"split":247.0,"points":4,"leg_len":0.6268556452645219,"pace":"6:34","leg_ranking":"1(1) / 6(7)","color":"#41FF00"},{"cp":22,"split":113.0,"points":2,"leg_len":0.4993796151226039,"pace":"3:46","leg_ranking":"1(1) / 1(1)","color":"#00FF00"},{"cp":31,"split":77.0,"points":3,"leg_len":0.13400373129133383,"pace":"9:34","leg_ranking":"6(7) / 7(9)","color":"#87FF00"},{"cp":"F","split":98.0,"points":0,"leg_len":0.28002856997099423,"pace":"5:49","leg_ranking":"1(1) / 1(1)","color":"#2FFF00"}],"distance_km":"20.28","speed":"5.74","pace":"10:26","points_per_hour":"32.85","points_per_km":"5.72"},{"bib":"128","group":"BTT-MX40","place":2,"name":"GD4C","members":"Cidálio&nbsp;Oliveira\nSusana&nbsp;Martins","time":"41:23","sum":21,"penalty":0,"points":21,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":68.0,"points":2,"leg_len":0.20776188293332346,"pace":"5:27","leg_ranking":"3(6) / 3(6)","color":"#00FF00"},{"cp":31,"split":67.0,"points":3,"leg_len":0.13400373129133383,"pace":"8:19","leg_ranking":"5(7) / 6(9)","color":"#6AFF00"},{"cp":44,"split":215.0,"points":4,"leg_len":0.26545244395183104,"pace":"13:29","leg_ranking":"4(5) / 5(6)","color":"#FFD500"},{"cp":32,"split":192.0,"points":3,"leg_len":0.3795918861092792,"pace":"8:25","leg_ranking":"3(4) / 3(4)","color":"#6DFF00"},{"cp":43,"split":292.0,"points":4,"leg_len":0.2523568901377571,"pace":"19:17","leg_ranking":"6(6) / 8(8)","color":"#FF0000"},{"cp":55,"split":541.0,"points":5,"leg_len":0.7293894707219182,"pace":"12:21","leg_ranking":"4(5) / 4(5)","color":"#FEFF00"},{"cp":"F","split":1108.0,"points":0,"leg_len":1.4142135623730951,"pace":"13:03","leg_ranking":"1(1) / 1(1)","color":"#FFE500"}],"distance_km":"3.38","speed":"4.90","pace":"12:14","points_per_hour":"30.45","points_per_km":"6.21"}],"BTT-H55":[{"bib":"201","group":"BTT-H55","place":1,"name":"CN Alvito","members":"João Pedro&nbsp;Pina\nLuis&nbsp;Alves","time":"3:28:11","sum":136,"penalty":0,"points":136,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":92.0,"points":2,"leg_len":0.20776188293332346,"pace":"7:22","leg_ranking":"4(6) / 4(6)","color":"#88FF00"},{"cp":31,"split":57.0,"points":3,"leg_len":0.13400373129133383,"pace":"7:05","leg_ranking":"4(7) / 4(9)","color":"#7DFF00"},{"cp":32,"split":97.0,"points":3,"leg_len":0.2909037641557771,"pace":"5:33","leg_ranking":"1(2) / 1(4)","color":"#43FF00"},{"cp":55,"split":366.0,"points":5,"leg_len":0.9757832751179947,"pace":"6:15","leg_ranking":"2(2) / 2(2)","color":"#5DFF00"},{"cp":61,"split":350.0,"points":6,"leg_len":0.9372539677163283,"pace":"6:13","leg_ranking":"3(6) / 3(6)","color":"#5CFF00"},{"cp":58,"split":304.0,"points":5,"leg_len":0.8783239721196273,"pace":"5:46","leg_ranking":"5(6) / 5(7)","color":"#4BFF00"},{"cp":72,"split":1032.0,"points":7,"leg_len":1.294823926254068,"pace":"13:17","leg_ranking":"3(3) / 4(4)","color":"#FF9600"},{"cp":62,"split":534.0,"points":6,"leg_len":0.8502046812385827,"pace":"10:28","leg_ranking":"2(3) / 3(6)","color":"#FDFF00"},{"cp":74,"split":514.0,"points":7,"leg_len":1.1847906988156178,"pace":"7:13","leg_ranking":"1(2) / 1(2)","color":"#82FF00"},{"cp":84,"split":692.0,"points":8,"leg_len":1.0156913901377722,"pace":"11:21","leg_ranking":"4(4) / 5(6)","color":"#FFDF00"},{"cp":83,"split":421.0,"points":8,"leg_len":1.0916776080876625,"pace":"6:25","leg_ranking":"3(3) / 3(3)","color":"#64FF00"},{"cp":101,"split":659.0,"points":10,"leg_len":1.3382294272657436,"pace":"8:12","leg_ranking":"2(3) / 2(3)","color":"#A7FF00"},{"cp":73,"split":1778.0,"points":7,"leg_len":2.399155059599108,"pace":"12:21","leg_ranking":"1(1) / 1(1)","color":"#FFB900"},{"cp":63,"split":279.0,"points":6,"leg_len":1.2318526697620946,"pace":"3:46","leg_ranking":"1(2) / 2(5)","color":"#00FF00"},{"cp":85,"split":717.0,"points":8,"leg_len":0.8372245815789214,"pace":"14:16","leg_ranking":"2(3) / 2(5)","color":"#FF7100"},{"cp":51,"split":847.0,"points":5,"leg_len":1.530020914889728,"pace":"9:13","leg_ranking":"2(4) / 2(4)","color":"#CEFF00"},{"cp":64,"split":327.0,"points":6,"leg_len":1.131770736500993,"pace":"4:48","leg_ranking":"2(2) / 2(5)","color":"#27FF00"},{"cp":71,"split":323.0,"points":7,"leg_len":0.8953820413655837,"pace":"6:00","leg_ranking":"2(2) / 2(6)","color":"#54FF00"},{"cp":67,"split":558.0,"points":6,"leg_len":0.926951994441999,"pace":"10:01","leg_ranking":"2(2) / 5(6)","color":"#ECFF00"},{"cp":52,"split":859.0,"points":5,"leg_len":0.9839334327077213,"pace":"14:33","leg_ranking":"3(3) / 4(4)","color":"#FF6600"},{"cp":41,"split":314.0,"points":4,"leg_len":0.9154780172128657,"pace":"5:42","leg_ranking":"2(4) / 3(5)","color":"#49FF00"},{"cp":42,"split":162.0,"points":4,"leg_len":0.6268556452645219,"pace":"4:18","leg_ranking":"3(6) / 3(7)","color":"#14FF00"},{"cp":43,"split":614.0,"points":4,"leg_len":0.5968249324550708,"pace":"17:08","leg_ranking":"1(1) / 1(1)","color":"#FF0400"},{"cp":44,"split":465.0,"points":4,"leg_len":0.4489387486060877,"pace":"17:15","leg_ranking":"1(1) / 2(2)","color":"#FF0000"},{"cp":"F","split":130.0,"points":0,"leg_len":0.4608871879321446,"pace":"4:42","leg_ranking":"1(1) / 1(1)","color":"#23FF00"}],"distance_km":"23.18","speed":"6.68","pace":"8:58","points_per_hour":"39.20","points_per_km":"5.87"},{"bib":"202","group":"BTT-H55","place":2,"name":"ADAL/CNAlvito","members":"António&nbsp;Rosa\nInácio&nbsp;Serralheiro","time":"3:27:42","sum":125,"penalty":0,"points":125,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":22,"split":111.0,"points":2,"leg_len":0.20776188293332346,"pace":"8:54","leg_ranking":"6(6) / 6(6)","color":"#97FF00"},{"cp":31,"split":137.0,"points":3,"leg_len":0.13400373129133383,"pace":"17:02","leg_ranking":"7(7) / 8(9)","color":"#FF5200"},{"cp":44,"split":213.0,"points":4,"leg_len":0.26545244395183104,"pace":"13:22","leg_ranking":"3(5) / 4(6)","color":"#FFCE00"},{"cp":32,"split":206.0,"points":3,"leg_len":0.3795918861092792,"pace":"9:02","leg_ranking":"4(4) / 4(4)","color":"#9CFF00"},{"cp":43,"split":278.0,"points":4,"leg_len":0.2523568901377571,"pace":"18:21","leg_ranking":"5(6) / 7(8)","color":"#FF2500"},{"cp":55,"split":493.0,"points":5,"leg_len":0.7293894707219182,"pace":"11:15","leg_ranking":"3(5) / 3(5)","color":"#E7FF00"},{"cp":61,"split":408.0,"points":6,"leg_len":0.9372539677163283,"pace":"7:15","leg_ranking":"6(6) / 6(6)","color":"#5FFF00"},{"cp":58,"split":296.0,"points":5,"leg_len":0.8783239721196273,"pace":"5:37","leg_ranking":"3(6) / 3(7)","color":"#27FF00"},{"cp":62,"split":998.0,"points":6,"leg_len":0.9819903258179278,"pace":"16:56","leg_ranking":"2(3) / 3(4)","color":"#FF5500"},{"cp":72,"split":705.0,"points":7,"leg_len":0.8502046812385827,"pace":"13:49","leg_ranking":"2(3) / 4(6)","color":"#FFBF00"},{"cp":74,"split":496.0,"points":7,"leg_len":1.1346933506458916,"pace":"7:17","leg_ranking":"2(3) / 2(5)","color":"#60FF00"},{"cp":73,"split":385.0,"points":7,"leg_len":0.9073753357899916,"pace":"7:04","leg_ranking":"2(2) / 3(4)","color":"#59FF00"},{"cp":83,"split":438.0,"points":8,"leg_len":1.4383424487930543,"pace":"5:04","leg_ranking":"2(3) / 2(4)","color":"#15FF00"},{"cp":101,"split":855.0,"points":10,"leg_len":1.3382294272657436,"pace":"10:38","leg_ranking":"3(3) / 3(3)","color":"#D2FF00"},{"cp":102,"split":1020.0,"points":10,"leg_len":0.8731466085371918,"pace":"19:28","leg_ranking":"4(5) / 6(7)","color":"#FF0000"},{"cp":93,"split":351.0,"points":9,"leg_len":0.7971975915668587,"pace":"7:20","leg_ranking":"3(4) / 3(6)","color":"#62FF00"},{"cp":63,"split":1705.0,"points":6,"leg_len":2.583307376213679,"pace":"11:00","leg_ranking":"2(2) / 2(2)","color":"#DEFF00"},{"cp":85,"split":832.0,"points":8,"leg_len":0.8372245815789214,"pace":"16:33","leg_ranking":"3(3) / 4(5)","color":"#FF6200"},{"cp":51,"split":1506.0,"points":5,"leg_len":1.530020914889728,"pace":"16:24","leg_ranking":"4(4) / 4(4)","color":"#FF6700"},{"cp":41,"split":521.0,"points":4,"leg_len":1.1977983970602066,"pace":"7:14","leg_ranking":"1(2) / 1(2)","color":"#5FFF00"},{"cp":42,"split":167.0,"points":4,"leg_len":0.6268556452645219,"pace":"4:26","leg_ranking":"4(6) / 4(7)","color":"#00FF00"},{"cp":21,"split":272.0,"points":2,"leg_len":0.9222499661154778,"pace":"4:54","leg_ranking":"3(3) / 3(3)","color":"#10FF00"},{"cp":"F","split":69.0,"points":0,"leg_len":0.16542067585401773,"pace":"6:57","leg_ranking":"4(4) / 4(4)","color":"#55FF00"}],"distance_km":"19.97","speed":"5.77","pace":"10:24","points_per_hour":"36.11","points_per_km":"6.26"},{"bib":"129","group":"BTT-H55","place":3,"name":"ADAL","members":"Jorge&nbsp;Artur\nLuís&nbsp;Sousa","time":"3:58:19","sum":123,"penalty":29,"points":94,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":44,"split":407.0,"points":4,"leg_len":0.4608871879321446,"pace":"14:43","leg_ranking":"1(1) / 1(1)","color":"#F3FF00"},{"cp":31,"split":83.0,"points":3,"leg_len":0.26545244395183104,"pace":"5:12","leg_ranking":"1(1) / 1(6)","color":"#06FF00"},{"cp":32,"split":101.0,"points":3,"leg_len":0.2909037641557771,"pace":"5:47","leg_ranking":"2(2) / 2(4)","color":"#15FF00"},{"cp":43,"split":248.0,"points":4,"leg_len":0.2523568901377571,"pace":"16:22","leg_ranking":"4(6) / 5(8)","color":"#FFE100"},{"cp":55,"split":606.0,"points":5,"leg_len":0.7293894707219182,"pace":"13:50","leg_ranking":"5(5) / 5(5)","color":"#DDFF00"},{"cp":61,"split":392.0,"points":6,"leg_len":0.9372539677163283,"pace":"6:58","leg_ranking":"5(6) / 5(6)","color":"#32FF00"},{"cp":58,"split":308.0,"points":5,"leg_len":0.8783239721196273,"pace":"5:50","leg_ranking":"6(6) / 6(7)","color":"#16FF00"},{"cp":62,"split":1005.0,"points":6,"leg_len":0.9819903258179278,"pace":"17:03","leg_ranking":"3(3) / 4(4)","color":"#FFD000"},{"cp":72,"split":861.0,"points":7,"leg_len":0.8502046812385827,"pace":"16:52","leg_ranking":"3(3) / 5(6)","color":"#FFD500"},{"cp":74,"split":508.0,"points":7,"leg_len":1.1346933506458916,"pace":"7:27","leg_ranking":"3(3) / 3(5)","color":"#3EFF00"},{"cp":73,"split":285.0,"points":7,"leg_len":0.9073753357899916,"pace":"5:14","leg_ranking":"1(2) / 2(4)","color":"#07FF00"},{"cp":83,"split":536.0,"points":8,"leg_len":1.4383424487930543,"pace":"6:12","leg_ranking":"3(3) / 3(4)","color":"#1FFF00"},{"cp":103,"split":1266.0,"points":10,"leg_len":0.8290054282090076,"pace":"25:27","leg_ranking":"1(1) / 1(1)","color":"#FF0000"},{"cp":101,"split":1060.0,"points":10,"leg_len":1.798357027956351,"pace":"9:49","leg_ranking":"1(1) / 1(1)","color":"#79FF00"},{"cp":102,"split":1023.0,"points":10,"leg_len":0.8731466085371918,"pace":"19:31","leg_ranking":"5(5) / 7(7)","color":"#FF9300"},{"cp":93,"split":576.0,"points":9,"leg_len":0.7971975915668587,"pace":"12:02","leg_ranking":"4(4) / 6(6)","color":"#B0FF00"},{"cp":63,"split":1622.0,"points":6,"leg_len":2.583307376213679,"pace":"10:27","leg_ranking":"1(2) / 1(2)","color":"#89FF00"},{"cp":92,"split":880.0,"points":9,"leg_len":1.1420634833493277,"pace":"12:50","leg_ranking":"2(2) / 2(2)","color":"#C4FF00"},{"cp":41,"split":2378.0,"points":4,"leg_len":3.055178718176729,"pace":"12:58","leg_ranking":"1(1) / 1(1)","color":"#C7FF00"},{"cp":"F","split":154.0,"points":0,"leg_len":0.5195122712698902,"pace":"4:56","leg_ranking":"1(1) / 1(1)","color":"#00FF00"}],"distance_km":"20.72","speed":"5.22","pace":"11:29","points_per_hour":"23.67","points_per_km":"4.54"}],"BTT-MX55":[{"bib":"127","group":"BTT-MX55","place":1,"name":"ADM Ori-Mondego","members":"Gerhard&nbsp;Doppler\nPaula&nbsp;Sousa","time":"2:16:54","sum":53,"penalty":0,"points":53,"comment":"","route":[{"cp":"S","split":0,"points":0,"leg_len":0,"pace":"","leg_ranking":""},{"cp":21,"split":148.0,"points":2,"leg_len":0.16542067585401773,"pace":"14:54","leg_ranking":"2(2) / 2(2)","color":"#70FF00"},{"cp":53,"split":674.0,"points":5,"leg_len":0.7920334588892063,"pace":"14:10","leg_ranking":"2(2) / 2(2)","color":"#63FF00"},{"cp":69,"split":992.0,"points":6,"leg_len":1.0045382023596714,"pace":"16:27","leg_ranking":"3(3) / 3(3)","color":"#8BFF00"},{"cp":67,"split":875.0,"points":6,"leg_len":1.2229317233598938,"pace":"11:55","leg_ranking":"3(3) / 3(3)","color":"#3CFF00"},{"cp":71,"split":1125.0,"points":7,"leg_len":0.926951994441999,"pace":"20:13","leg_ranking":"4(4) / 6(6)","color":"#CCFF00"},{"cp":64,"split":814.0,"points":6,"leg_len":0.8953820413655837,"pace":"15:09","leg_ranking":"4(4) / 6(6)","color":"#74FF00"},{"cp":51,"split":796.0,"points":5,"leg_len":1.131770736500993,"pace":"11:43","leg_ranking":"3(3) / 5(5)","color":"#39FF00"},{"cp":41,"split":1166.0,"points":4,"leg_len":1.1977983970602066,"pace":"16:13","leg_ranking":"2(2) / 2(2)","color":"#87FF00"},{"cp":42,"split":316.0,"points":4,"leg_len":0.6268556452645219,"pace":"8:24","leg_ranking":"6(6) / 7(7)","color":"#00FF00"},{"cp":32,"split":376.0,"points":3,"leg_len":0.43427640967476006,"pace":"14:25","leg_ranking":"1(1) / 2(2)","color":"#68FF00"},{"cp":31,"split":463.0,"points":3,"leg_len":0.2909037641557771,"pace":"26:31","leg_ranking":"2(2) / 4(4)","color":"#FFC500"},{"cp":22,"split":305.0,"points":2,"leg_len":0.13400373129133383,"pace":"37:56","leg_ranking":"2(2) / 9(9)","color":"#FF0000"},{"cp":"F","split":164.0,"points":0,"leg_len":0.20776188293332346,"pace":"13:09","leg_ranking":"2(2) / 2(2)","color":"#52FF00"}],"distance_km":"9.03","speed":"3.96","pace":"15:09","points_per_hour":"23.23","points_per_km":"5.87"}]},"cp_coords":{"S":[369,839],"121":[1972,778],"111":[2002,1030],"101":[1846,982],"102":[1723,1153],"91":[1843,748],"92":[1171,1024],"93":[1621,991],"82":[1378,1071],"83":[1671,713],"84":[1588,464],"85":[896,932],"71":[553,1490],"72":[1129,355],"73":[1326,733],"74":[1349,517],"61":[663,364],"62":[1066,550],"63":[1035,787],"64":[750,1406],"65":[952,1181],"67":[369,1362],"69":[129,1194],"51":[616,1169],"52":[327,1130],"53":[174,956],"54":[210,644],"55":[512,531],"56":[779,695],"57":[707,980],"58":[842,477],"41":[440,941],"42":[552,840],"43":[499,706],"44":[395,731],"31":[416,791],"32":[480,764],"21":[331,849],"22":[416,824],"103":[1792,554],"F":[369,839]},"leg_lengths":{"41-S":0.5195122712698902,"41-42":0.6268556452645219,"22-42":0.5671825103086308,"22-32":0.3663495598468763,"32-43":0.2523568901377571,"31-43":0.49724139007126106,"21-31":0.4304648650006177,"21-53":0.7920334588892063,"53-69":1.0045382023596714,"67-69":1.2229317233598938,"67-71":0.926951994441999,"64-71":0.8953820413655837,"51-64":1.131770736500993,"51-57":0.8749611419943174,"57-85":0.8113796891714754,"65-85":1.057818982624154,"63-65":1.6779725861884633,"63-73":1.2318526697620946,"73-82":1.4214052905487584,"82-93":1.0641170048448618,"102-93":0.7971975915668587,"101-102":0.8731466085371918,"101-111":0.6759600579915946,"111-121":1.0607544484940894,"103-121":1.189363695427097,"103-84":0.9267631844219968,"74-84":1.0156913901377722,"58-74":2.115974007401792,"58-F":2.478928800913814,"22-S":0.20776188293332346,"22-31":0.13400373129133383,"31-44":0.26545244395183104,"43-44":0.4489387486060877,"32-55":0.9757832751179947,"55-61":0.9372539677163283,"58-61":0.8783239721196273,"58-62":0.9819903258179278,"62-72":0.8502046812385827,"72-73":1.7715882704511225,"73-74":0.9073753357899916,"83-84":1.0916776080876625,"111-83":1.9043718124357962,"101-121":1.0039611546270104,"82-92":0.880096017489001,"85-92":1.202990440527272,"51-85":1.530020914889728,"52-67":0.9839334327077213,"41-52":0.9154780172128657,"21-41":0.5989732882190991,"21-F":0.16542067585401773,"21-S":0.16542067585401773,"64-65":1.2558630498585426,"63-85":0.8372245815789214,"73-83":1.4383424487930543,"83-93":1.1769456232128994,"72-74":1.1346933506458916,"58-72":1.294823926254068,"32-58":1.9189437198625705,"31-32":0.2909037641557771,"22-F":0.20776188293332346,"32-44":0.3795918861092792,"43-55":0.7293894707219182,"62-74":1.1847906988156178,"102-83":1.8447734278225063,"63-92":1.1420634833493277,"65-92":1.119882583130928,"51-65":1.3993216213580064,"51-52":1.2122099653112905,"21-42":0.9222499661154778,"101-83":1.3382294272657436,"73-93":1.6295827686865125,"62-73":1.3203775975076222,"62-63":0.9897979591815695,"51-67":1.2979622490658194,"53-S":0.9489452038974643,"57-65":1.3132653958739642,"43-61":1.5774840728197543,"32-42":0.43427640967476006,"22-41":0.4993796151226039,"31-F":0.28002856997099423,"55-F":1.4142135623730951,"101-73":2.399155059599108,"42-43":0.5968249324550708,"44-F":0.4608871879321446,"63-93":2.583307376213679,"41-51":1.1977983970602066,"44-S":0.4608871879321446,"103-83":0.8290054282090076,"101-103":1.798357027956351,"41-92":3.055178718176729,"41-F":0.5195122712698902}}
+  </script>
+
+  <script>
+
+    const body = document.body;
+    const popup = document.getElementById("popup");
+    const canvas = document.getElementById("map-canvas");
+    const ctx = canvas.getContext("2d");
+    const img = document.getElementById("map-image");
+    const info = document.getElementById("popup-info");
+    const infoText = document.getElementById("info-text");
+
+    const data = JSON.parse(document.getElementById("json-data").textContent);
+    const allTeams = Object.values(data.teams).flat();
+    const cpCoords = data.cp_coords;
+
+    function getQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        showGlobal: params.get("abs") === "true" || params.get("abs") === "1"
+      };
+    }
+
+    function disableDocumentScroll() {
+        body.style.overflow = "hidden";
+    }
+
+    function enableDocumentScroll() {
+        body.style.overflow = "auto";
+    }
+
+    function closePopup() {
+      popup.style.display = "none";
+      tooltip.style.display = "none";
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      enableDocumentScroll();
+    }
+
+    function drawArrow(x1, y1, x2, y2, color) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.sqrt(dx*dx + dy*dy);
+      const angle = Math.atan2(dy, dx);
+    
+      const arrowLength = Math.min(len*0.7, 30);
+      const arrow = [
+        [len - arrowLength*0.9, 2],
+        [len - arrowLength, 7],
+        [len, 2],
+        [len, -2],
+        [len - arrowLength, -7],
+        [len - arrowLength*0.9, -2]
+      ];
+    
+      const rotated = arrow.map(([lx, ly]) => {
+        const rx = Math.cos(angle)*lx - Math.sin(angle)*ly + x1;
+        const ry = Math.sin(angle)*lx + Math.cos(angle)*ly + y1;
+        return [rx, ry];
+      });
+    
+      ctx.beginPath();
+      ctx.fillStyle = color
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.moveTo(rotated[0][0], rotated[0][1]);
+      for (let i = 1; i < rotated.length; i++) {
+        ctx.lineTo(rotated[i][0], rotated[i][1]);
+      }
+      ctx.stroke();
+      ctx.fill();
+    }
+
+    let currentTeam = null;
+    let lineSegments = [];
+    let needRedraw = true;
+
+    function draw() {
+      if (!currentTeam) return;
+      //console.log('draw');
+     
+      const team = currentTeam;
+
+      tooltip.style.display = "none";
+
+      //console.log(canvas.width, canvas.height);
+      const rect = img.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      scaleX = rect.width / img.naturalWidth;
+      scaleY = rect.height / img.naturalHeight;
+      offsetX = 0;
+      imgWidth = rect.width;
+      // Hack for Chrome
+      if (scaleX > scaleY) {
+          scaleX = scaleY;
+          imgWidth = scaleX*img.naturalWidth;
+          offsetX = (rect.width - imgWidth)/2;
+          console.log(offsetX);
+      }
+      imgWidth = Math.round(imgWidth);
+      info.style.width = `${imgWidth}px`;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+ 
+      // Hack for Firefox
+      if (needRedraw) {
+        needRedraw = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        setTimeout(() => {
+          requestAnimationFrame(draw);
+          requestAnimationFrame(draw);
+        }, 200);
+        return;
+      }
+
+      lineSegments = [];
+
+      team.route.forEach((pt, i) => {
+        const coord = cpCoords[pt.cp];
+        if (!coord) return;
+        [x, y] = coord;
+        x *= scaleX;
+        y *= scaleY;
+        x += offsetX;
+
+        if (i === 0) return;
+
+        const prevCp = team.route[i - 1].cp;
+        const prevCoord = cpCoords[prevCp];
+        if (!prevCoord) return;
+        let [px, py] = prevCoord;
+        px *= scaleX;
+        py *= scaleY;
+        px += offsetX;
+
+        const color = pt.color || "grey";
+
+        ctx.beginPath();
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 6;
+        ctx.shadowColor = "rgba(0,0,0,0.6)";
+        ctx.shadowBlur = 4;
+        ctx.shadowOffsetX = 2;
+        ctx.shadowOffsetY = 2;
+        ctx.moveTo(px, py);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.moveTo(px, py);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        if (i === 1) {
+          drawArrow(px, py, x, y, color);
+        }
+
+        lineSegments.push({
+          x1: px, y1: py,
+          x2: x, y2: y,
+          desc: prevCp + '->' + pt.cp,
+          data: team.route[i]
+        });
+
+        ctx.lineTo(x, y);
+        
+      });
+
+      team.route.forEach(pt => {
+        const coord = cpCoords[pt.cp];
+        if (!coord) {
+            console.log('no coord', pt.cp);
+            return;
+        }
+        [x, y] = coord;
+        x *= scaleX;
+        y *= scaleY;
+        x += offsetX;
+        ctx.beginPath();
+        ctx.fillStyle = "purple";
+        ctx.arc(x, y, 3, 0, 2*Math.PI);
+        ctx.fill();
+      });
+
+      // Шапка команды в стиле старой страницы team.html
+      const T = {place:"Place", points:"Points", penalty:"Penalty", time:"Time",
+        result:"Result", length:"Length", pace:"Average pace", plan:"Planning effectiveness",
+        eff:"Total effectiveness", km:"km", minkm:"min/km", ptkm:"pt/km", minpt:"min/pt",
+        slow:"Slow", avg:"Average", fast:"Fast"};
+      const toSec = s => String(s || '').split(':').reduce((a, x) => a * 60 + (+x || 0), 0);
+      const mmss = m => { const s = Math.floor(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      // как в старой team.html: считаем по набранным очкам (до штрафа)
+      const minPerPt = team.sum > 0 ? mmss(toSec(team.time) / 60 / team.sum) : '';
+      const ptPerKm = +team.distance_km > 0 ? (team.sum / +team.distance_km).toFixed(2) : '';
+      const members = String(team.members || '').split('\n').join(' / ');
+      infoText.innerHTML = `
+        <div class="th-title">${team.bib} ${team.name}</div>
+        <div class="th-members">${members}</div>
+        <table class="th-table">
+          <tr><td>${T.place}</td><td>${team.place} (${team.group})</td><td>${T.length}</td><td>${team.distance_km} ${T.km}</td></tr>
+          <tr><td>${T.points}</td><td>${team.sum}</td><td>${T.pace}</td><td>${team.pace} ${T.minkm}</td></tr>
+          <tr><td>${T.penalty}</td><td>${team.penalty}</td><td>${T.plan}</td><td>${ptPerKm} ${T.ptkm}</td></tr>
+          <tr><td>${T.time}</td><td>${team.time}</td><td>${T.eff}</td><td>${minPerPt} ${T.minpt}</td></tr>
+          <tr><td>${T.result}</td><td><b>${team.points}</b></td><td></td><td></td></tr>
+        </table>
+        <div class="th-bar"><span>${T.slow}</span><span>${T.avg}</span><span>${T.fast}</span></div>
+      `;
+
+    }
+
+    function fmtTime(sec) {
+      sec = Math.floor(sec);
+      const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+      const ss = String(s).padStart(2, "0");
+      return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+    }
+
+    function renderSplits(team) {
+      const H = ["CP", "Time", "Split", "Points", "Length, km",
+                 "Pace, min/km", "Min/pt", "Place / both dirs"];
+      let cum = 0, cumPts = 0, cumLen = 0, rows = "";
+      team.route.forEach((pt, i) => {
+        if (i === 0) { rows += `<tr><td>${pt.cp}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`; return; }
+        cum += pt.split || 0; cumPts += pt.points || 0; cumLen += pt.leg_len || 0;
+        const minPt = pt.points ? fmtTime((pt.split || 0) / pt.points) : "";
+        rows += `<tr>
+          <td>${pt.cp}</td><td>${fmtTime(cum)}</td><td>${fmtTime(pt.split || 0)}</td>
+          <td>${pt.points ? `${pt.points} / ${cumPts}` : ""}</td>
+          <td>${(pt.leg_len || 0).toFixed(2)} / ${cumLen.toFixed(2)}</td>
+          <td>${pt.pace || ""}</td><td>${minPt}</td><td>${pt.leg_ranking || ""}</td></tr>`;
+      });
+      const totPace = cumLen > 0 ? fmtTime(cum / cumLen) : "";
+      const totMinPt = cumPts > 0 ? fmtTime(cum / cumPts) : "";
+      document.getElementById("splits").innerHTML = `
+        <table>
+          <thead><tr>${H.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr><th></th><th>${fmtTime(cum)}</th><th></th><th>${cumPts}</th><th>${cumLen.toFixed(2)}</th><th>${totPace}</th><th>${totMinPt}</th><th></th></tr></tfoot>
+        </table>`;
+    }
+
+    // --- История браузера: «Назад» закрывает карту команды, а не уходит со страницы ---
+    function teamFromHash() {
+      const m = location.hash.match(/^#team-(.+)$/);
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+
+    function requestClosePopup() {
+      if (teamFromHash() !== null && history.state && history.state.team) history.back();
+      else {
+        if (teamFromHash() !== null) history.replaceState(null, "", location.pathname + location.search);
+        closePopup();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      const bib = teamFromHash();
+      if (bib !== null) showTeamPopup(bib, false);
+      else if (popup.style.display !== "none") closePopup();
+    });
+
+    function showTeamPopup(bib, push = true) {
+      const team = allTeams.find(t => t.bib == bib);
+      if (!team) return;
+      if (push && teamFromHash() !== String(bib)) {
+        history.pushState({ team: String(bib) }, "", location.pathname + location.search + "#team-" + encodeURIComponent(bib));
+      }
+
+      disableDocumentScroll();
+
+      currentTeam = team;
+      popup.style.display = "flex";
+      popup.scrollTop = 0; popup.scrollLeft = 0;
+      renderSplits(team);
+
+      if (img.complete) draw();
+      else img.onload = draw;
+    }
+
+    function formatGroupPlace(group, place) {
+      const medalEmojis = ['🥇', '🥈', '🥉'];
+      if (place >= 1 && place <= 3) {
+        return `${group}: ${medalEmojis[place - 1]}`;
+      }
+      return `${group}: ${place}`;
+    }
+
+    function renderTable(showGlobal) {
+      const table = document.getElementById("results");
+      const teamsByGroup = data.teams;
+      const minPerPtTitle = "Min/point";
+      const resultTitle = "Result";
+      const teamLink = team => `<a href="#" onclick="showTeamPopup('${team.bib}');return false;">${team.name}</a>`;
+      const membersInline = team => String(team.members || "").split("\n").join(", ");
+      const membersLines = team => String(team.members || "");
+      const toSec = s => String(s || "").split(":").reduce((a, x) => a * 60 + (+x || 0), 0);
+      const minPerPt = team => team.sum > 0 ? (toSec(team.time) / 60 / team.sum).toFixed(2) : "";
+      const headRow = titles => {
+        const tr = document.createElement("tr");
+        tr.className = "colHead";
+        titles.forEach(title => { const th = document.createElement("th"); th.textContent = title; tr.appendChild(th); });
+        return tr;
+      };
+
+      table.innerHTML = "";
+
+      if (showGlobal) {
+        // Общий список: колонки как в новой версии, оформление как в старой
+        const titles = [
+          "Place", "Group Place",
+"Team",           "Members", "Time", "Points", "Penalty", resultTitle,
+          "Km", "Pt/km", "Pt/h"
+        ];
+        const sorted = [...allTeams].sort((a, b) => (b.points - a.points) || (toSec(a.time) - toSec(b.time)));
+        table.appendChild(headRow(titles));
+        sorted.forEach((team, index) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${formatGroupPlace(team.group, team.place)}</td>
+<td>${teamLink(team)}</td><td>${membersLines(team)}</td>
+            <td>${team.time}</td>
+            <td>${team.sum}</td>
+            <td>${team.penalty || ""}</td>
+            <td><b>${team.points}</b></td>
+            <td>${team.distance_km}</td>
+            <td>${team.points_per_km}</td>
+            <td>${team.points_per_hour}</td>
+          `;
+          table.appendChild(tr);
+        });
+        return;
+      }
+
+      // По группам: как в старой версии (группы в обратном алфавитном порядке)
+      const titles = [
+        "Place",
+"Team",         "Members", "Time", "Points", "Penalty", resultTitle,
+        "Km", minPerPtTitle
+      ];
+      Object.keys(teamsByGroup).sort().reverse().forEach(group => {
+        const titleRow = document.createElement("tr");
+        titleRow.className = "groupHead";
+        titleRow.innerHTML = `<th colspan="${titles.length}"><h2 id="${group}">${group}</h2></th>`;
+        table.appendChild(titleRow);
+        table.appendChild(headRow(titles));
+        teamsByGroup[group].forEach(team => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${team.place}</td>
+<td>${teamLink(team)}</td><td>${membersInline(team)}</td>
+            <td>${team.time}</td>
+            <td>${team.sum}</td>
+            <td>${team.penalty || ""}</td>
+            <td><b>${team.points}</b></td>
+            <td>${team.distance_km}</td>
+            <td>${minPerPt(team)}</td>
+          `;
+          table.appendChild(tr);
+        });
+      });
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    
+    function showTooltip(x, y, html) {
+      tooltip.innerHTML = html;
+      //tooltip.style.left = `${x + 12}px`;
+      //tooltip.style.top = `${y + 12}px`;
+      tooltip.style.display = "block";
+
+      const padding = 10;
+      const tooltipRect = tooltip.getBoundingClientRect();
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+
+      if (x + tooltipRect.width + padding > windowWidth) {
+        x = windowWidth - tooltipRect.width - padding;
+      }
+
+      if (y + tooltipRect.height + padding > windowHeight) {
+        y = windowHeight - tooltipRect.height - padding;
+      }
+
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
+    }
+    
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    function isPointNearLine(x, y, seg, tolerance) {
+      const { x1, y1, x2, y2 } = seg;
+      const A = x - x1;
+      const B = y - y1;
+      const C = x2 - x1;
+      const D = y2 - y1;
+    
+      const dot = A * C + B * D;
+      const len_sq = C * C + D * D;
+      const param = len_sq !== 0 ? dot / len_sq : -1;
+    
+      let xx, yy;
+    
+      if (param < 0) {
+        xx = x1;
+        yy = y1;
+      } else if (param > 1) {
+        xx = x2;
+        yy = y2;
+      } else {
+        xx = x1 + param * C;
+        yy = y1 + param * D;
+      }
+    
+      const dx = x - xx;
+      const dy = y - yy;
+      return (dx * dx + dy * dy) <= (tolerance * tolerance);
+    }
+
+    function tohhmmss(seconds) {
+      const hh = Math.floor(seconds / 3600);
+      const mm = Math.floor((seconds % 3600) / 60);
+      const ss = Math.floor(seconds % 60);
+      return `${hh}:${mm.toString().padStart(2, "0")}:${ss.toString().padStart(2, "0")}`;
+    }
+
+    //document.getElementById("popup-save").addEventListener("click", () => {
+    //  const popup = document.getElementById("popup");
+    //  html2canvas(popup).then(canvas => {
+    //    const link = document.createElement("a");
+    //    link.download = "team_map.jpg";
+    //    link.href = canvas.toDataURL("image/jpg");
+    //    link.click();
+    //  });
+    //});
+
+    // Event listeners
+
+    window.addEventListener("resize", () => {
+      if (popup.style.display !== "none" && currentTeam) {
+        draw();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && popup.style.display !== "none") {
+        requestClosePopup();
+      }
+    });
+
+    canvas.addEventListener("mousemove", e => {
+    /*canvas.addEventListener("click", e => {*/
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      const tolerance = 5;
+      let found = null;
+
+      for (const segment of lineSegments) {
+        if (isPointNearLine(mouseX, mouseY, segment, tolerance)) {
+          found = segment;
+          break;
+        }
+      }
+
+      if (found) {
+        split_str = tohhmmss(found.data.split);
+        speed = 0
+        ptH = 0
+        if (found.data.split > 0) {
+          speed = found.data.leg_len*3600/found.data.split;
+          ptH = found.data.points*3600/found.data.split;
+        }
+        legLength = Math.round(found.data.leg_len*1000);
+        ptKm = found.data.points/found.data.leg_len;
+        showTooltip(e.clientX, e.clientY, `
+          Segment: <b>${found.desc}</b><br>
+          Split: ${split_str}<br>
+          Length: ${legLength} m<br>
+          Speed: ${speed.toFixed(2)} km/h<br>
+          Pace: ${found.data.pace} min/km<br>
+          Points: ${found.data.points}<br>
+          <span style="color: gray;">${ptKm.toFixed(2)}/km
+          ${ptH.toFixed(2)}/h<br></span>
+          Place / both dirs: ${found.data.leg_ranking}
+        `);
+      } else {
+        hideTooltip();
+      }
+    })
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggleCheckbox = document.getElementById("toggle-global");
+      const { showGlobal } = getQueryParams();
+    
+      toggleCheckbox.checked = showGlobal;
+      renderTable(showGlobal);
+    
+      toggleCheckbox.addEventListener("change", () => {
+        renderTable(toggleCheckbox.checked);
+        // запоминаем режим в адресе, чтобы «Назад» возвращал в него же
+        const q = toggleCheckbox.checked ? "?abs=1" : "";
+        history.replaceState(history.state, "", location.pathname + q + location.hash);
+      });
+
+      // открыть карту команды по ссылке вида index.html#team-208
+      const bib = teamFromHash();
+      if (bib !== null) showTeamPopup(bib, false);
+    });
+  </script>
+
+</body>
+</html>
+

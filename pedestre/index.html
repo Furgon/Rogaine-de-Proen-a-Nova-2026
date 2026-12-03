@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>РЕЗУЛЬТАТЫ - Rogaine de Proença-a-Nova</title>
+    <title>Itinerários das equipas - Rogaine de Proença-a-Nova</title>
 
 <style>
     body {
@@ -357,11 +357,12 @@
 </head>
 <body>
 <div id="content">
+    <p class="langnav" style="font-family:monospace;font-size:12pt;margin:0 0 6px"><a href="../index.html">← Início</a> · <a href="../en/index.html">English</a></p>
     <h1>Rogaine de Proença-a-Nova</h1>
-    <h2>Пути участников</h2>
+    <h2>Itinerários das equipas</h2>
     <label id="toggle-label">
       <input type="checkbox" id="toggle-global" />
-      Общий список без учёта категорий
+      Classificação geral (todos os escalões)
     </label>
     <br><br>
     <table class="oldTable" id="results"></table>
@@ -371,7 +372,7 @@
         <div id="popup-info">
           <div id="popup-toolbar">
             <!--<span id="popup-save" title="Save image">💾</span>-->
-            <span id="popup-close" title="Закрыть" onclick="requestClosePopup()">×</span>
+            <span id="popup-close" title="Fechar" onclick="requestClosePopup()">×</span>
           </div>
           <div id="info-text"></div>
         </div>
@@ -397,7 +398,7 @@
     <a class="github-link" href="https://github.com/sembruk/RogainingRoutes"><span>RogainingRoutes </span><svg version="1.1" width="16" height="16" viewBox="0 0 16 16" style="display: inline-block; fill: currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg></a>
     <script type="text/javascript">
         var l = new Date();
-        document.write ('<span class="print-only">Время печати: ' + l.toLocaleString() + '</span>');
+        document.write ('<span class="print-only">Impresso em: ' + l.toLocaleString() + '</span>');
     </script>
 </div>
 
@@ -595,16 +596,10 @@
       });
 
       // Шапка команды в стиле старой страницы team.html
-      const isRu = true;
-      const T = isRu
-        ? {place:'Место', points:'Очки', penalty:'Штраф', time:'Время', result:'Результат',
-           length:'Дистанция', pace:'Средний темп', plan:'Эффективность планирования',
-           eff:'Эффективность', km:'км', minkm:'мин/км', ptkm:'очк/км', minpt:'мин/очк',
-           slow:'Медленно', avg:'Средне', fast:'Быстро'}
-        : {place:'Place', points:'Points', penalty:'Penalty', time:'Time', result:'Result',
-           length:'Length', pace:'Average pace', plan:'Planning effectiveness',
-           eff:'Total effectiveness', km:'km', minkm:'min/km', ptkm:'pt/km', minpt:'min/pt',
-           slow:'Slow', avg:'Average', fast:'Fast'};
+      const T = {place:"Lugar", points:"Pontos", penalty:"Penalização", time:"Tempo",
+        result:"Resultado", length:"Distância", pace:"Ritmo médio", plan:"Eficácia do planeamento",
+        eff:"Eficácia total", km:"km", minkm:"min/km", ptkm:"pts/km", minpt:"min/pt",
+        slow:"Lento", avg:"Médio", fast:"Rápido"};
       const toSec = s => String(s || '').split(':').reduce((a, x) => a * 60 + (+x || 0), 0);
       const mmss = m => { const s = Math.floor(m * 60); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
       // как в старой team.html: считаем по набранным очкам (до штрафа)
@@ -634,10 +629,8 @@
     }
 
     function renderSplits(team) {
-      const isRu = true;
-      const H = isRu
-        ? ["КП", "Время", "Сплит", "Очки", "Расстояние, км", "Темп, мин/км", "Мин/очко", "Место / оба напр."]
-        : ["CP", "Time", "Split", "Points", "Length, km", "Pace, min/km", "Min/pt", "Place / both dirs"];
+      const H = ["PC", "Tempo", "Parcial", "Pontos", "Distância, km",
+                 "Ritmo, min/km", "Min/pt", "Lugar / ambos os sentidos"];
       let cum = 0, cumPts = 0, cumLen = 0, rows = "";
       team.route.forEach((pt, i) => {
         if (i === 0) { rows += `<tr><td>${pt.cp}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`; return; }
@@ -708,8 +701,8 @@
     function renderTable(showGlobal) {
       const table = document.getElementById("results");
       const teamsByGroup = data.teams;
-      const isRu = true;
-      const minPerPtTitle = isRu ? "Мин/очк" : "Min/pt";
+      const minPerPtTitle = "Min/ponto";
+      const resultTitle = "Resultado";
       const teamLink = team => `<a href="#" onclick="showTeamPopup('${team.bib}');return false;">${team.name}</a>`;
       const membersInline = team => String(team.members || "").split("\n").join(", ");
       const membersLines = team => String(team.members || "");
@@ -727,9 +720,9 @@
       if (showGlobal) {
         // Общий список: колонки как в новой версии, оформление как в старой
         const titles = [
-          "Место", "В группе",
-"Команда",           "Участники", "Время", "Очки", "Штраф", "Итог",
-          "Км", "Очк/км", "Очк/ч"
+          "Lugar", "Lugar no escalão",
+"Equipa",           "Elementos", "Tempo", "Pontos", "Penalização", resultTitle,
+          "Km", "Pts/km", "Pts/h"
         ];
         const sorted = [...allTeams].sort((a, b) => (b.points - a.points) || (toSec(a.time) - toSec(b.time)));
         table.appendChild(headRow(titles));
@@ -754,9 +747,9 @@
 
       // По группам: как в старой версии (группы в обратном алфавитном порядке)
       const titles = [
-        "Место",
-"Команда",         "Участники", "Время", "Очки", "Штраф", "Итог",
-        "Км", minPerPtTitle
+        "Lugar",
+"Equipa",         "Elementos", "Tempo", "Pontos", "Penalização", resultTitle,
+        "Km", minPerPtTitle
       ];
       Object.keys(teamsByGroup).sort().reverse().forEach(group => {
         const titleRow = document.createElement("tr");
@@ -897,15 +890,15 @@
         legLength = Math.round(found.data.leg_len*1000);
         ptKm = found.data.points/found.data.leg_len;
         showTooltip(e.clientX, e.clientY, `
-          Перегон: <b>${found.desc}</b><br>
-          Сплит: ${split_str}<br>
-          Длина: ${legLength} м<br>
-          Скорость: ${speed.toFixed(2)} км/ч<br>
-          Темп: ${found.data.pace} мин/км<br>
-          Очки: ${found.data.points}<br>
-          <span style="color: gray;">${ptKm.toFixed(2)}/км
-          ${ptH.toFixed(2)}/ч<br></span>
-          Место: ${found.data.leg_ranking}
+          Troço: <b>${found.desc}</b><br>
+          Parcial: ${split_str}<br>
+          Distância: ${legLength} m<br>
+          Velocidade: ${speed.toFixed(2)} km/h<br>
+          Ritmo: ${found.data.pace} min/km<br>
+          Pontos: ${found.data.points}<br>
+          <span style="color: gray;">${ptKm.toFixed(2)}/km
+          ${ptH.toFixed(2)}/h<br></span>
+          Lugar / ambos os sentidos: ${found.data.leg_ranking}
         `);
       } else {
         hideTooltip();
